@@ -65,28 +65,41 @@ Most older LeetCode sync extensions break whenever LeetCode updates its React SP
 
 ---
 
-## 🚀 Quick Installation (1-Minute Setup)
+## 🚀 Quick Installation (30-Second Setup)
 
-### Option 1: Build & Load Locally (Recommended)
+### 📦 Option 1: Direct Download (No Coding Required — Recommended)
+
+<div align="center">
+
+<a href="https://github.com/Atulkumar5772/CodeBridge/releases/latest">
+  <img src="https://img.shields.io/badge/📦_DOWNLOAD_CODEBRIDGE_v1.0.0-ONE--CLICK_ZIP_INSTALL-ef4444?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=0f172a" height="46" alt="Download CodeBridge Zip" />
+</a>
+
+</div>
+
+<br/>
+
+1. Download **`CodeBridge-v1.0.0.zip`** from the button above and **extract** it into a folder.
+2. Open **`chrome://extensions/`** in Chrome / Brave / Edge and turn ON **Developer mode** (top-right toggle).
+3. Click **Load unpacked** and select the extracted folder.
+4. Click the **CodeBridge (`CB`)** icon in your toolbar:
+   - Click **`1. Generate GitHub Token`** (creates a GitHub token with `repo` access).
+   - Paste the token and click **`2. Connect CodeBridge`**.
+   - Select your repository from the dropdown (or create a new private one) — **Done!**
+
+<details>
+<summary><b>🛠️ Option 2: Build from Source (For Developers)</b></summary>
 
 ```bash
-# 1. Clone the repository
 git clone https://github.com/Atulkumar5772/CodeBridge.git
 cd CodeBridge
-
-# 2. Install dependencies & build the extension
 npm install
 npm run build
 ```
 
-### Load in Google Chrome / Brave / Edge:
-1. Open `chrome://extensions/` in your browser.
-2. Enable **Developer mode** (toggle in the top-right corner).
-3. Click **Load unpacked** and select the generated **`dist/chrome`** folder.
-4. Click the **CodeBridge (`CB`)** icon in your toolbar:
-   - Click **`1. Generate GitHub Token`** (creates a GitHub token with `repo` scope).
-   - Paste the token and click **`2. Connect CodeBridge`**.
-   - Pick an existing repository from the dropdown (or create a new private one) — **Done!**
+Then load the generated `dist/chrome` folder via `chrome://extensions/` -> **Load unpacked**.
+
+</details>
 
 ---
 
