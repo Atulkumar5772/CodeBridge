@@ -90,12 +90,11 @@ Most older LeetCode sync extensions break whenever LeetCode updates its React SP
 <details>
 <summary><b>🛠️ Option 2: Build from Source (For Developers)</b></summary>
 
-```bash
+bash
 git clone https://github.com/Atulkumar5772/CodeBridge.git
 cd CodeBridge
 npm install
 npm run build
-```
 
 Then load the generated `dist/chrome` folder via `chrome://extensions/` -> **Load unpacked**.
 
