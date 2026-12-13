@@ -87,8 +87,7 @@ Most older LeetCode sync extensions break whenever LeetCode updates its React SP
    - Paste the token and click **`2. Connect CodeBridge`**.
    - Select your repository from the dropdown (or create a new private one) — **Done!**
 
-<details>
-<summary><b>🛠️ Option 2: Build from Source (For Developers)</b></summary>
+### 🛠️ Option 2: Build from Source (For Developers)
 
 bash
 git clone https://github.com/Atulkumar5772/CodeBridge.git
@@ -97,8 +96,6 @@ npm install
 npm run build
 
 Then load the generated `dist/chrome` folder via `chrome://extensions/` -> **Load unpacked**.
-
-</details>
 
 ---
 
