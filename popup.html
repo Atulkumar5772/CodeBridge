@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="css/popup.css" />
+    <script src="scripts/jquery-3.7.1.min.js"></script>
+
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.4.1/semantic.min.css"
+      rel="stylesheet"
+    />
+    <script src="scripts/semantic-2.4.1.min.js"></script>
+  </head>
+
+  <body>
+    <div class="ui grid container">
+      <div class="sixteen wide center aligned column">
+        <h1 id="title">Code<span style="color: #ef4444">Bridge</span></h1>
+        <p id="caption">Sync your code from LeetCode to GitHub</p>
+        <br />
+        <!-- Authentication mode -->
+        <div id="auth_mode" hidden>
+          <p class="onboarding">
+            Connect GitHub to start using
+            <strong>Code<span style="color: #ef4444">Bridge</span></strong>
+          </p>
+          <div class="cb-card">
+            <a
+              href="https://github.com/settings/tokens/new?scopes=repo&description=CodeBridge"
+              target="_blank"
+              class="ui button cb-btn-token"
+            >
+              <i class="icon key"></i>
+              1. Generate GitHub Token
+            </a>
+            <div class="ui fluid input" style="margin: 8px 0">
+              <input id="pat_input" type="password" placeholder="Paste GitHub token (ghp_...)" />
+            </div>
+            <p id="auth_error" style="color: #f87171; font-size: 12px; display: none; margin: 6px 0"></p>
+            <button id="connect_pat" class="ui button cb-btn-connect" style="margin-top: 4px">
+              <i class="icon github"></i>
+              2. Connect CodeBridge
+            </button>
+          </div>
+        </div>
+
+        <!-- Repo Hook mode -->
+        <div id="hook_mode" hidden>
+          <p class="onboarding">
+            Link a GitHub repository to use
+            <strong>Code<span style="color: #ef4444">Bridge</span></strong>
+          </p>
+          <a id="hook_URL" href="" target="blank" class="ui button cb-btn-connect">
+            <i class="icon github"></i>
+            Set up Repository
+          </a>
+        </div>
+
+        <!-- Commit mode -->
+        <div id="commit_mode" hidden>
+          <div class="cb-card">
+            <p id="repo_url" class="ui small header" style="margin-bottom: 8px"></p>
+            <p class="onboarding" style="border-top: none; padding-top: 0; margin-bottom: 6px">
+              Problems Solved: <strong id="p_solved" style="color: #ffffff">0</strong>
+            </p>
+            <p class="ui small header" style="margin-top: 4px">
+              <span style="color: #4ade80">Easy:</span>
+              <span id="p_solved_easy" style="color: #e2e8f0">0</span>
+              <span style="color: #fbbf24">&ensp; Medium:</span>
+              <span id="p_solved_medium" style="color: #e2e8f0">0</span>
+              <span style="color: #f87171">&ensp; Hard:</span>
+              <span id="p_solved_hard" style="color: #e2e8f0">0</span>
+            </p>
+          </div>
+          <div style="display: flex; gap: 8px; justify-content: center; margin-bottom: 10px">
+            <a id="dashboard_btn" href="" target="_blank" class="ui mini inverted button">
+              <i class="icon sliders horizontal"></i> Dashboard
+            </a>
+            <button id="reset_stats" type="button" class="ui mini basic red inverted button">
+              Reset Stats
+            </button>
+          </div>
+          <div id="reset_confirmation" style="position:fixed; display:none; top:50%; left:50%; transform:translate(-50%,-50%); width:280px; border:1px solid #ef4444; border-radius:10px; padding:16px; background-color:#0f172a; color:#f8fafc; z-index:999; box-shadow:0 10px 30px rgba(0,0,0,0.6);">
+            <p style="margin-bottom:12px;">Are you sure you want to delete your local stats?</p>
+            <p>
+              <button id="reset_yes" type="button" class="ui mini red button">Yes</button>
+              <button id="reset_no" type="button" class="ui mini grey button">No</button>
+            </p>
+          </div>
+
+          <div class="ui small header" style="color: #94a3b8; font-size: 12px; margin-top: 4px">
+            Want more features?
+            <a
+              style="color: #38bdf8 !important"
+              target="_blank"
+              href="https://github.com/Atulkumar5772/CodeBridge/issues"
+              >Request a feature!</a
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- Generate Socials -->
+      <div id="socials" class="sixteen wide column">
+        <a href="https://github.com/Atulkumar5772/CodeBridge" target="_blank" title="CodeBridge GitHub" aria-label="GitHub"
+          ><i class="ui large inverted github icon"></i
+        ></a>
+        <a href="https://www.linkedin.com/in/atul-kumar-454b34380/" target="_blank" title="Atul Kumar LinkedIn" aria-label="LinkedIn"
+          ><i class="ui large blue linkedin icon"></i
+        ></a>
+        <a href="mailto:atulkumar181005@gmail.com" target="_blank" title="Email Atul" aria-label="Email"
+          ><i class="ui large red envelope icon"></i
+        ></a>
+        <a id="welcome_URL" href="" target="_blank" title="Open CodeBridge Dashboard" aria-label="Dashboard"><i class="ui large grey sliders horizontal icon"></i></a>
+      </div>
+    </div>
+
+    <script type="text/javascript" src="scripts/popup.js"></script>
+  </body>
+</html>
