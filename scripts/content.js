@@ -3,7 +3,7 @@ import {
   languageDisplayName,
   normalizeDifficulty,
 } from './shared/core.js';
-import { sendMessage } from './shared/storage.js';
+import { isExtensionContextValid, sendMessage } from './shared/storage.js';
 
 const SUBMISSION_PATTERN = /\/submissions\/(\d+)/;
 const PENDING_STATUS_CODES = new Set([0, 1, 2, 3]);
@@ -174,50 +174,66 @@ function injectStyles() {
   style.textContent = `
     #cb-toast {
       position: fixed;
-      right: 20px;
-      bottom: 78px;
+      left: 20px;
+      top: 62px;
       z-index: 2147483647;
-      max-width: 340px;
+      max-width: 350px;
       padding: 11px 15px;
-      border-radius: 10px;
+      border-radius: 12px;
       border: 1px solid rgba(148, 163, 184, 0.28);
       background: rgba(11, 18, 32, 0.96);
       color: #f8fafc;
-      font: 500 13px/1.45 'Segoe UI', system-ui, sans-serif;
-      box-shadow: 0 18px 40px rgba(2, 6, 23, 0.45);
-      backdrop-filter: blur(10px);
+      font: 500 13px/1.45 'Segoe UI', system-ui, -apple-system, sans-serif;
+      box-shadow: 0 14px 36px rgba(2, 6, 23, 0.5);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 140ms ease, transform 140ms ease;
+      transform: translateY(-8px);
+      transition: opacity 150ms ease, transform 150ms ease;
       pointer-events: none;
     }
     #cb-toast.visible { opacity: 1; transform: translateY(0); }
-    #cb-toast.success { border-color: rgba(74, 222, 128, 0.45); }
-    #cb-toast.error { border-color: rgba(248, 113, 113, 0.5); }
-    #cb-toast.info { border-color: rgba(56, 189, 248, 0.45); }
+    #cb-toast.success {
+      border-color: rgba(52, 211, 153, 0.55);
+      box-shadow: 0 14px 36px rgba(2, 6, 23, 0.5), 0 0 0 1px rgba(52, 211, 153, 0.14);
+    }
+    #cb-toast.error {
+      border-color: rgba(248, 113, 113, 0.55);
+      box-shadow: 0 14px 36px rgba(2, 6, 23, 0.5), 0 0 0 1px rgba(248, 113, 113, 0.14);
+    }
+    #cb-toast.info {
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 14px 36px rgba(2, 6, 23, 0.5), 0 0 0 1px rgba(56, 189, 248, 0.14);
+    }
     #cb-sync-fab {
       position: fixed;
-      right: 20px;
-      bottom: 22px;
+      left: 20px;
+      top: 14px;
       z-index: 2147483646;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 10px 15px;
-      border: 1px solid rgba(56, 189, 248, 0.45);
+      gap: 9px;
+      padding: 9px 15px;
+      border: 1px solid rgba(56, 189, 248, 0.48);
       border-radius: 999px;
-      background: linear-gradient(135deg, #0b1220, #111d35);
-      color: #e2e8f0;
-      font: 600 13px/1 'Segoe UI', system-ui, sans-serif;
+      background: linear-gradient(135deg, rgba(11, 18, 32, 0.96), rgba(17, 29, 53, 0.96));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #f8fafc;
+      font: 600 13px/1 'Segoe UI', system-ui, -apple-system, sans-serif;
       letter-spacing: 0.01em;
       cursor: pointer;
-      box-shadow: 0 12px 30px rgba(2, 6, 23, 0.4);
+      box-shadow: 0 10px 28px rgba(2, 6, 23, 0.45);
       transition: transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
     }
     #cb-sync-fab:hover {
-      transform: translateY(-2px);
+      transform: translateY(1px);
       border-color: #38bdf8;
-      box-shadow: 0 16px 34px rgba(2, 6, 23, 0.52);
+      box-shadow: 0 14px 32px rgba(2, 6, 23, 0.55), 0 0 16px rgba(56, 189, 248, 0.22);
+    }
+    #cb-sync-fab:focus-visible {
+      outline: 2px solid #38bdf8;
+      outline-offset: 2px;
     }
     #cb-sync-fab:disabled { cursor: progress; opacity: 0.72; transform: none; }
     #cb-sync-fab .cb-fab-dot {
@@ -225,7 +241,7 @@ function injectStyles() {
       height: 8px;
       border-radius: 50%;
       background: #38bdf8;
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
     }
     #cb-sync-fab .cb-fab-dot.spinning { animation: cb-pulse 0.9s ease-in-out infinite alternate; }
     @keyframes cb-pulse { from { opacity: 0.35; transform: scale(0.8); } to { opacity: 1; transform: scale(1.15); } }
@@ -337,7 +353,7 @@ function startWatcher() {
 
   state.timer = setInterval(async () => {
     if (watch !== state) return;
-    if (Date.now() - state.startedAt > 60000) {
+    if (!isExtensionContextValid() || Date.now() - state.startedAt > 60000) {
       stopWatcher();
       return;
     }

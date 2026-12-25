@@ -3,6 +3,18 @@
  */
 const extensionApi = globalThis.chrome ?? globalThis.browser;
 
+function contextInvalidatedError() {
+  return new Error('CodeBridge was reloaded or updated. Please refresh this tab and try again.');
+}
+
+export function isExtensionContextValid() {
+  try {
+    return Boolean(extensionApi?.runtime?.id && typeof extensionApi.runtime.sendMessage === 'function');
+  } catch {
+    return false;
+  }
+}
+
 export const STORAGE_KEYS = Object.freeze({
   TOKEN: 'cb.token',
   LOGIN: 'cb.login',
@@ -13,8 +25,12 @@ export const STORAGE_KEYS = Object.freeze({
 export function getLocal(keys) {
   return new Promise((resolve, reject) => {
     try {
+      if (!extensionApi?.storage?.local?.get) {
+        reject(contextInvalidatedError());
+        return;
+      }
       extensionApi.storage.local.get(keys, result => {
-        const error = extensionApi.runtime.lastError;
+        const error = extensionApi.runtime?.lastError;
         if (error) reject(new Error(error.message));
         else resolve(result || {});
       });
@@ -27,8 +43,12 @@ export function getLocal(keys) {
 export function setLocal(values) {
   return new Promise((resolve, reject) => {
     try {
+      if (!extensionApi?.storage?.local?.set) {
+        reject(contextInvalidatedError());
+        return;
+      }
       extensionApi.storage.local.set(values, () => {
-        const error = extensionApi.runtime.lastError;
+        const error = extensionApi.runtime?.lastError;
         if (error) reject(new Error(error.message));
         else resolve();
       });
@@ -41,8 +61,12 @@ export function setLocal(values) {
 export function removeLocal(keys) {
   return new Promise((resolve, reject) => {
     try {
+      if (!extensionApi?.storage?.local?.remove) {
+        reject(contextInvalidatedError());
+        return;
+      }
       extensionApi.storage.local.remove(keys, () => {
-        const error = extensionApi.runtime.lastError;
+        const error = extensionApi.runtime?.lastError;
         if (error) reject(new Error(error.message));
         else resolve();
       });
@@ -55,8 +79,12 @@ export function removeLocal(keys) {
 export function sendMessage(message) {
   return new Promise((resolve, reject) => {
     try {
+      if (!isExtensionContextValid()) {
+        reject(contextInvalidatedError());
+        return;
+      }
       extensionApi.runtime.sendMessage(message, response => {
-        const error = extensionApi.runtime.lastError;
+        const error = extensionApi.runtime?.lastError;
         if (error) reject(new Error(error.message));
         else resolve(response);
       });
@@ -67,11 +95,14 @@ export function sendMessage(message) {
 }
 
 export function extensionUrl(path) {
+  if (!extensionApi?.runtime?.getURL) {
+    throw contextInvalidatedError();
+  }
   return extensionApi.runtime.getURL(path);
 }
 
 export function openTab(url) {
-  if (extensionApi.tabs?.create) {
+  if (extensionApi?.tabs?.create) {
     extensionApi.tabs.create({ url });
   } else {
     window.open(url, '_blank', 'noopener');
