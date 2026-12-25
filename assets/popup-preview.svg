@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 430" width="380" height="430" role="img" aria-label="CodeBridge extension popup preview">
+  <defs>
+    <linearGradient id="p-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f1d35"/>
+      <stop offset="55%" stop-color="#080e1a"/>
+      <stop offset="100%" stop-color="#05070d"/>
+    </linearGradient>
+    <linearGradient id="p-primary" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+    <linearGradient id="p-bridge" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <filter id="p-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#020617" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <rect width="380" height="430" rx="14" fill="url(#p-bg)"/>
+
+  <!-- Header -->
+  <g transform="translate(18 18)">
+    <rect width="42" height="42" rx="12" fill="#0e1b32" stroke="#284468"/>
+    <path d="M10 31 C14 19 28 19 32 31" fill="none" stroke="url(#p-bridge)" stroke-width="4" stroke-linecap="round"/>
+    <path d="M8 33 H34" stroke="url(#p-bridge)" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="8" cy="33" r="3.2" fill="#38bdf8"/>
+    <circle cx="34" cy="33" r="3.2" fill="#f87171"/>
+    <text x="54" y="20" font-family="'Segoe UI', Inter, sans-serif" font-size="21" font-weight="800" fill="#f8fafc" letter-spacing="-0.4">Code<tspan fill="#f87171">Bridge</tspan></text>
+    <text x="55" y="35" font-family="'Segoe UI', Inter, sans-serif" font-size="11" fill="#94a3b8">LeetCode → GitHub sync</text>
+  </g>
+
+  <!-- Main card -->
+  <g filter="url(#p-shadow)">
+    <rect x="16" y="76" width="348" height="292" rx="13" fill="#111c31" fill-opacity="0.86" stroke="#26364f"/>
+  </g>
+
+  <!-- Repo chip -->
+  <rect x="30" y="92" width="320" height="36" rx="10" fill="#080e19" stroke="#24344e"/>
+  <circle cx="46" cy="110" r="4" fill="#4ade80"/>
+  <text x="58" y="114" font-family="'Segoe UI', Inter, sans-serif" font-size="12.5" font-weight="600" fill="#7dd3fc">Atulkumar5772/leetcode-solutions</text>
+
+  <!-- Stats -->
+  <g font-family="'Segoe UI', Inter, sans-serif" text-anchor="middle">
+    <rect x="30" y="140" width="72" height="66" rx="10" fill="#080e19" stroke="#24344e"/>
+    <text x="66" y="169" font-size="23" font-weight="800" fill="#38bdf8">128</text>
+    <text x="66" y="188" font-size="9.5" font-weight="700" fill="#94a3b8" letter-spacing="0.7">SOLVED</text>
+
+    <rect x="109" y="140" width="72" height="66" rx="10" fill="#080e19" stroke="#24344e"/>
+    <text x="145" y="169" font-size="23" font-weight="800" fill="#4ade80">72</text>
+    <text x="145" y="188" font-size="9.5" font-weight="700" fill="#94a3b8" letter-spacing="0.7">EASY</text>
+
+    <rect x="188" y="140" width="75" height="66" rx="10" fill="#080e19" stroke="#24344e"/>
+    <text x="225.5" y="169" font-size="23" font-weight="800" fill="#fbbf24">43</text>
+    <text x="225.5" y="188" font-size="9.5" font-weight="700" fill="#94a3b8" letter-spacing="0.7">MEDIUM</text>
+
+    <rect x="270" y="140" width="80" height="66" rx="10" fill="#080e19" stroke="#24344e"/>
+    <text x="310" y="169" font-size="23" font-weight="800" fill="#f87171">13</text>
+    <text x="310" y="188" font-size="9.5" font-weight="700" fill="#94a3b8" letter-spacing="0.7">HARD</text>
+  </g>
+
+  <!-- CTA -->
+  <rect x="30" y="222" width="320" height="40" rx="10" fill="url(#p-primary)" stroke="#60a5fa" stroke-opacity="0.45"/>
+  <text x="190" y="247" text-anchor="middle" font-family="'Segoe UI', Inter, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Open dashboard</text>
+
+  <!-- Recent activity preview -->
+  <text x="32" y="290" font-family="'Segoe UI', Inter, sans-serif" font-size="10.5" font-weight="700" fill="#64748b" letter-spacing="0.8">RECENT SYNCS</text>
+  <g font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5">
+    <circle cx="37" cy="312" r="3" fill="#4ade80"/>
+    <text x="48" y="316" fill="#cbd5e1">0001-two-sum</text>
+    <text x="344" y="316" text-anchor="end" fill="#64748b">Python3</text>
+
+    <circle cx="37" cy="334" r="3" fill="#4ade80"/>
+    <text x="48" y="338" fill="#cbd5e1">0002-add-two-numbers</text>
+    <text x="344" y="338" text-anchor="end" fill="#64748b">C++</text>
+
+    <circle cx="37" cy="356" r="3" fill="#4ade80"/>
+    <text x="48" y="360" fill="#cbd5e1">0010-regex-matching</text>
+    <text x="344" y="360" text-anchor="end" fill="#64748b">Java</text>
+  </g>
+
+  <!-- Footer -->
+  <line x1="16" y1="388" x2="364" y2="388" stroke="#1e293b"/>
+  <text x="190" y="408" text-anchor="middle" font-family="'Segoe UI', Inter, sans-serif" font-size="10.5" fill="#64748b">Source · Report an issue</text>
+</svg>

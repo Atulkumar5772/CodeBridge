@@ -1,0 +1,54 @@
+name: Bug report
+description: Report something that is broken or not syncing correctly
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please do not paste your GitHub token or any private repo contents here.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the issue and what you expected to happen.
+      placeholder: When I submit an accepted solution, ...
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Submit ...
+        3. See ...
+    validations:
+      required: true
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Browser
+      options:
+        - Chrome
+        - Edge
+        - Brave
+        - Firefox
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: CodeBridge version
+      placeholder: "1.1.0"
+    validations:
+      required: true
+  - type: textarea
+    id: console
+    attributes:
+      label: Console or service worker errors
+      description: Open the extension inspect view and paste any relevant errors.
+      render: shell
+    validations:
+      required: false

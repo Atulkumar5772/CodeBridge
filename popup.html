@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CodeBridge</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/popup.css" />
+  </head>
+  <body>
+    <main class="popup-shell">
+      <header class="popup-header">
+        <div class="brand-mark">
+          <img src="assets/icon-48.png" alt="" width="38" height="38" />
+        </div>
+        <div>
+          <h1 class="brand-name">Code<span>Bridge</span></h1>
+          <p>LeetCode → GitHub sync</p>
+        </div>
+      </header>
+
+      <section id="view-loading" class="panel">Loading CodeBridge…</section>
+
+      <section id="view-auth" class="panel" hidden>
+        <h2 class="panel-heading">Connect GitHub</h2>
+        <p class="panel-copy">
+          Use a personal access token with repository access. It is stored locally in this browser.
+        </p>
+        <div class="auth-form">
+          <a
+            class="btn btn-ghost"
+            href="https://github.com/settings/tokens/new?scopes=repo&description=CodeBridge"
+            target="_blank"
+            rel="noopener"
+            >Generate a GitHub token</a
+          >
+          <input
+            id="token-input"
+            class="text-input"
+            type="password"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Paste token (ghp_… or github_pat_…)"
+            aria-label="GitHub personal access token"
+          />
+          <p id="auth-error" class="notice notice-error" hidden></p>
+          <button id="connect-btn" class="btn btn-primary" type="button">Connect GitHub</button>
+          <p class="fineprint">CodeBridge only talks to github.com and leetcode.com.</p>
+        </div>
+      </section>
+
+      <section id="view-unlinked" class="panel" hidden>
+        <div class="status-line">
+          <span class="dot dot-warn"></span>
+          <span>Connected as <strong id="login-name">GitHub account</strong></span>
+        </div>
+        <p class="panel-copy">
+          Pick or create a repository in the dashboard to start syncing accepted solutions.
+        </p>
+        <button id="open-dashboard-unlinked" class="btn btn-primary" type="button">
+          Set up repository
+        </button>
+      </section>
+
+      <section id="view-ready" class="panel" hidden>
+        <div class="repo-chip">
+          <span class="dot dot-ok"></span>
+          <a id="repo-link" href="#" target="_blank" rel="noopener"></a>
+        </div>
+        <div class="stats-grid">
+          <div class="stat stat-total">
+            <span id="stat-solved">0</span>
+            <small>Solved</small>
+          </div>
+          <div class="stat stat-easy">
+            <span id="stat-easy">0</span>
+            <small>Easy</small>
+          </div>
+          <div class="stat stat-medium">
+            <span id="stat-medium">0</span>
+            <small>Medium</small>
+          </div>
+          <div class="stat stat-hard">
+            <span id="stat-hard">0</span>
+            <small>Hard</small>
+          </div>
+        </div>
+        <button id="open-dashboard" class="btn btn-primary" type="button">Open dashboard</button>
+      </section>
+
+      <footer class="popup-footer">
+        <a href="https://github.com/Atulkumar5772/CodeBridge" target="_blank" rel="noopener"
+          >Source</a
+        >
+        <span>·</span>
+        <a href="https://github.com/Atulkumar5772/CodeBridge/issues" target="_blank" rel="noopener"
+          >Report an issue</a
+        >
+      </footer>
+    </main>
+    <script src="scripts/popup.js"></script>
+  </body>
+</html>

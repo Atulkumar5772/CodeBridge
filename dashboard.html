@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CodeBridge Dashboard</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+  </head>
+  <body>
+    <div class="dashboard-shell">
+      <header class="dashboard-header">
+        <div class="brand-block">
+          <div class="brand-mark">
+            <img src="assets/icon-48.png" alt="" width="38" height="38" />
+          </div>
+          <div class="brand-copy">
+            <h1 class="brand-name">Code<span>Bridge</span></h1>
+            <p>LeetCode → GitHub sync dashboard</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <div id="status-pill" class="status-pill">
+            <span class="dot dot-muted"></span>
+            <span class="status-label">Loading…</span>
+          </div>
+          <button id="disconnect-btn" class="btn btn-danger btn-small" type="button" hidden>
+            Disconnect
+          </button>
+        </div>
+      </header>
+
+      <div id="message-banner" class="banner" hidden></div>
+
+      <section id="view-loading">Loading CodeBridge…</section>
+
+      <section id="view-auth" class="card auth-card" hidden>
+        <h2>Connect GitHub</h2>
+        <p>
+          CodeBridge uses a personal access token with repository access. The token stays in this
+          browser's local extension storage and is sent only to the GitHub API.
+        </p>
+        <div class="auth-stack">
+          <a
+            class="btn btn-ghost"
+            href="https://github.com/settings/tokens/new?scopes=repo&description=CodeBridge"
+            target="_blank"
+            rel="noopener"
+            >Generate a GitHub token</a
+          >
+          <input
+            id="dash-token"
+            class="text-input"
+            type="password"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Paste token (ghp_… or github_pat_…)"
+            aria-label="GitHub personal access token"
+          />
+          <p id="dash-auth-error" class="notice notice-error" hidden></p>
+          <button id="dash-connect-btn" class="btn btn-primary" type="button">Connect GitHub</button>
+          <p class="fineprint">No analytics, no third-party server, no embedded credentials.</p>
+        </div>
+      </section>
+
+      <div id="view-app" hidden>
+        <section id="setup-section" hidden>
+          <div class="card hero">
+            <h2>Choose where your solutions live</h2>
+            <p>
+              Create a fresh repository or link one you already use. Accepted submissions will be
+              written as organized problem folders with README files and a generated topic index.
+            </p>
+          </div>
+
+          <div class="setup-grid">
+            <div class="card setup-card">
+              <h3>Create a new repository</h3>
+              <p>A private repository is created with an initial commit, ready for syncing.</p>
+              <form id="create-form" class="form-stack">
+                <div>
+                  <label class="field-label" for="new-repo-name">Repository name</label>
+                  <input
+                    id="new-repo-name"
+                    class="text-input"
+                    type="text"
+                    autocomplete="off"
+                    placeholder="leetcode-solutions"
+                    maxlength="100"
+                  />
+                </div>
+                <label class="checkbox-row" for="new-repo-private">
+                  <input id="new-repo-private" type="checkbox" checked />
+                  Create as a private repository
+                </label>
+                <button id="create-repo-btn" class="btn btn-primary" type="submit">
+                  Create &amp; link repository
+                </button>
+              </form>
+            </div>
+
+            <div class="card setup-card">
+              <h3>Link an existing repository</h3>
+              <p>Pick a repository from your account or type its owner/name manually.</p>
+              <div class="form-stack">
+                <div>
+                  <label class="field-label" for="repo-select">Your repositories</label>
+                  <select id="repo-select" class="select-input">
+                    <option value="">Loading your repositories…</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="repo-manual">Or enter owner/repository</label>
+                  <input
+                    id="repo-manual"
+                    class="text-input"
+                    type="text"
+                    autocomplete="off"
+                    placeholder="Atulkumar5772/leetcode-solutions"
+                  />
+                </div>
+                <button id="link-repo-btn" class="btn btn-primary" type="button">
+                  Link repository
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="privacy-note">
+            <span class="dot dot-ok"></span>
+            <span>
+              Your token is stored with <code>storage.local</code> in this browser profile. CodeBridge
+              has no backend service and does not collect telemetry.
+            </span>
+          </div>
+        </section>
+
+        <section id="repo-section" hidden>
+          <div class="card repo-bar">
+            <div class="repo-identity">
+              <small>Linked repository</small>
+              <a id="repo-name-link" href="#" target="_blank" rel="noopener"></a>
+            </div>
+            <div class="repo-actions">
+              <button id="refresh-repo-btn" class="btn btn-ghost btn-small" type="button">
+                Refresh stats
+              </button>
+              <button id="unlink-repo-btn" class="btn btn-danger btn-small" type="button">
+                Unlink repository
+              </button>
+            </div>
+          </div>
+
+          <div class="stats-row">
+            <div class="card stat-card total">
+              <small>Problems solved</small>
+              <strong id="dash-solved">0</strong>
+              <div class="distribution" aria-hidden="true">
+                <span id="bar-easy"></span><span id="bar-medium"></span><span id="bar-hard"></span>
+              </div>
+            </div>
+            <div class="card stat-card easy">
+              <small>Easy</small>
+              <strong id="dash-easy">0</strong>
+            </div>
+            <div class="card stat-card medium">
+              <small>Medium</small>
+              <strong id="dash-medium">0</strong>
+            </div>
+            <div class="card stat-card hard">
+              <small>Hard</small>
+              <strong id="dash-hard">0</strong>
+            </div>
+          </div>
+
+          <div class="card problems-card">
+            <h3>Synced problems</h3>
+            <p class="section-copy">
+              Problems stored in <code>stats.json</code> and indexed in your repository README.
+            </p>
+            <div id="problems-empty" class="problems-empty" hidden>
+              No problems yet. Open a LeetCode problem, submit an accepted solution, and CodeBridge
+              will sync it automatically.
+            </div>
+            <div id="problems-list"></div>
+          </div>
+
+          <div class="privacy-note">
+            <span class="dot dot-ok"></span>
+            <span>
+              Each accepted submission writes the solution, a problem README with runtime/memory
+              context, optional notes, and updates the repository topic index and stats file.
+            </span>
+          </div>
+        </section>
+      </div>
+
+      <footer class="dashboard-footer">
+        <span>
+          <a href="https://github.com/Atulkumar5772/CodeBridge" target="_blank" rel="noopener"
+            >Source code</a
+          >
+          ·
+          <a href="https://github.com/Atulkumar5772/CodeBridge/issues" target="_blank" rel="noopener"
+            >Issues</a
+          >
+          ·
+          <a
+            href="https://github.com/Atulkumar5772/CodeBridge/blob/main/SECURITY.md"
+            target="_blank"
+            rel="noopener"
+            >Security</a
+          >
+        </span>
+        <span>CodeBridge · local-first browser extension</span>
+      </footer>
+    </div>
+    <script src="scripts/dashboard.js"></script>
+  </body>
+</html>
