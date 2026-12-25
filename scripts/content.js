@@ -13,6 +13,7 @@ const SUBMISSION_QUERY = `
   query codeBridgeSubmissionDetails($submissionId: Int!) {
     submissionDetails(submissionId: $submissionId) {
       statusCode
+      timestamp
       code
       runtime
       runtimeDisplay
@@ -58,6 +59,18 @@ const QUESTION_QUERY = `
 
 const LATEST_SUBMISSION_QUERY = `
   query codeBridgeLatestSubmission($questionSlug: String!) {
+    questionSubmissionList(offset: 0, limit: 1, questionSlug: $questionSlug) {
+      submissions {
+        id
+        timestamp
+        statusDisplay
+      }
+    }
+  }
+`;
+
+const LEGACY_SUBMISSION_QUERY = `
+  query codeBridgeLegacySubmission($questionSlug: String!) {
     submissionList(offset: 0, limit: 1, questionSlug: $questionSlug) {
       submissions {
         id
@@ -72,7 +85,9 @@ let toastTimer = null;
 let manualButton = null;
 let busy = false;
 let watch = null;
+let lastObservedUrlId = null;
 const autoSyncedIds = new Set();
+const inspectedUrlIds = new Set();
 
 function csrfToken() {
   const entry = document.cookie
@@ -374,6 +389,29 @@ async function findNewSubmissionId(state) {
       { questionSlug: slug },
       'codeBridgeLatestSubmission'
     );
+    const latest = data?.questionSubmissionList?.submissions?.[0];
+    if (latest?.id) {
+      const latestId = String(latest.id);
+      const tsMs = Number(latest.timestamp) * 1000;
+      if (
+        latestId !== state.initialId &&
+        !autoSyncedIds.has(latestId) &&
+        Number.isFinite(tsMs) &&
+        tsMs >= state.startedAt - 10000
+      ) {
+        return latestId;
+      }
+    }
+  } catch {
+    // Fallback to legacy query below
+  }
+
+  try {
+    const data = await graphql(
+      LEGACY_SUBMISSION_QUERY,
+      { questionSlug: slug },
+      'codeBridgeLegacySubmission'
+    );
     const latest = data?.submissionList?.submissions?.[0];
     if (!latest?.id) return null;
     const latestId = String(latest.id);
@@ -392,7 +430,24 @@ async function findNewSubmissionId(state) {
   return null;
 }
 
-function startWatcher() {
+async function handleAcceptedSubmission(id, details) {
+  if (busy || autoSyncedIds.has(id)) return;
+  autoSyncedIds.add(id);
+  busy = true;
+  updateManualButton();
+  try {
+    showToast('Accepted — syncing to GitHub…', 'info', 3000);
+    await syncDetails(details);
+  } catch (error) {
+    autoSyncedIds.delete(id);
+    showToast(error?.message || 'CodeBridge could not sync this submission.', 'error', 6000);
+  } finally {
+    busy = false;
+    updateManualButton();
+  }
+}
+
+function startWatcher(targetSubmissionId = null) {
   if (!isExtensionContextValid()) {
     stopWatcher();
     return;
@@ -400,7 +455,8 @@ function startWatcher() {
   stopWatcher();
   const state = {
     startedAt: Date.now(),
-    initialId: currentSubmissionId(),
+    initialId: targetSubmissionId ? null : currentSubmissionId(),
+    targetId: targetSubmissionId,
     handledId: null,
     timer: null,
   };
@@ -412,7 +468,7 @@ function startWatcher() {
       return;
     }
 
-    const id = await findNewSubmissionId(state);
+    const id = state.targetId || (await findNewSubmissionId(state));
     if (!id || id === state.handledId) return;
     state.handledId = id;
 
@@ -423,23 +479,19 @@ function startWatcher() {
         return;
       }
 
+      // If triggered by URL change without button click, only auto-sync fresh (< 90s) submissions
+      if (state.targetId && details.timestamp) {
+        const ageMs = Date.now() - Number(details.timestamp) * 1000;
+        if (Number.isFinite(ageMs) && ageMs > 90000) {
+          stopWatcher();
+          return;
+        }
+      }
+
       const statusCode = Number(details.statusCode);
       if (statusCode === ACCEPTED_STATUS_CODE) {
         stopWatcher();
-        if (busy || autoSyncedIds.has(id)) return;
-        autoSyncedIds.add(id);
-        busy = true;
-        updateManualButton();
-        try {
-          showToast('Accepted — syncing to GitHub…', 'info', 3000);
-          await syncDetails(details);
-        } catch (error) {
-          autoSyncedIds.delete(id);
-          showToast(error?.message || 'CodeBridge could not sync this submission.', 'error', 6000);
-        } finally {
-          busy = false;
-          updateManualButton();
-        }
+        await handleAcceptedSubmission(id, details);
         return;
       }
 
@@ -460,13 +512,25 @@ function startWatcher() {
 function isSubmitButton(element) {
   if (!(element instanceof Element)) return false;
   const known = element.closest(
-    '[data-e2e-locator="console-submit-button"], [data-e2e-locator="submit-btn"], [data-cy="submit-code-btn"]'
+    '[data-e2e-locator="console-submit-button"], [data-e2e-locator="submit-btn"], [data-cy="submit-code-btn"], [data-e2e-locator*="submit"]'
   );
   if (known) return true;
-  const btn = element.closest('button');
+  const btn = element.closest('button, [role="button"]');
   if (!btn || btn.id === 'cb-sync-fab') return false;
+  const aria = (btn.getAttribute('aria-label') || '').trim().toLowerCase();
   const label = (btn.textContent || '').trim().toLowerCase();
-  return label === 'submit';
+  if (aria.includes('submit')) return true;
+  return label === 'submit' || (label.startsWith('submit') && !label.includes('submissions'));
+}
+
+function checkUrlSubmissionTransition() {
+  if (!isExtensionContextValid()) return;
+  const id = currentSubmissionId();
+  if (!id || id === lastObservedUrlId) return;
+  lastObservedUrlId = id;
+  if (inspectedUrlIds.has(id) || autoSyncedIds.has(id) || watch) return;
+  inspectedUrlIds.add(id);
+  startWatcher(id);
 }
 
 injectStyles();
@@ -491,5 +555,13 @@ document.addEventListener(
   true
 );
 
-setInterval(updateManualButton, 900);
+lastObservedUrlId = currentSubmissionId();
+if (lastObservedUrlId) {
+  inspectedUrlIds.add(lastObservedUrlId);
+}
+
+setInterval(() => {
+  updateManualButton();
+  checkUrlSubmissionTransition();
+}, 700);
 updateManualButton();
