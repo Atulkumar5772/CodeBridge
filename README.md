@@ -47,16 +47,16 @@ You can also download the latest Chrome or Firefox zip from [Releases](https://g
 
 ## Features
 
-- **Automatic accepted-submission sync** — detects submissions started with the submit button or `Ctrl/Cmd + Enter`, waits for the accepted result, and pulls the submission through LeetCode's GraphQL endpoint.
-- **Manual re-sync** — a floating button on submission pages lets you upload or refresh a specific accepted submission without resubmitting.
-- **Repository setup in the dashboard** — create a repository in one click (private by default) or link an existing one from your repository list or by `owner/repo`.
-- **Clean file layout** — each problem gets its own zero-padded folder with the solution, `README.md`, and an optional `NOTES.md`.
-- **Topic index** — the root repository README is rebuilt inside explicit marker comments, grouped by LeetCode topic tags and sorted by problem number. Hand-written content outside the markers is preserved.
-- **Persistent stats** — `stats.json` stores solved counts and per-problem metadata; concurrent updates are merged before upload.
-- **Language changes handled** — if you solve an existing problem in another language, the new solution is written and the superseded solution file is removed.
-- **Local-first authentication** — the token lives in browser local extension storage; there is no OAuth server, analytics, or remote code.
-- **Self-contained UI** — plain HTML, CSS and JavaScript bundled locally. No CDN styles, fonts, or third-party scripts are loaded at runtime.
-- **Chrome and Firefox packages** — one source tree builds separate Manifest V3 outputs for both browsers.
+- **Automatic accepted-submission sync** - detects submissions started with the submit button or `Ctrl/Cmd + Enter`, waits for the accepted result, and pulls the submission through LeetCode's GraphQL endpoint.
+- **Manual re-sync** - a floating button on submission pages lets you upload or refresh a specific accepted submission without resubmitting.
+- **Repository setup in the dashboard** - create a repository in one click (private by default) or link an existing one from your repository list or by `owner/repo`.
+- **Clean file layout** - each problem gets its own zero-padded folder with the solution, `README.md`, and an optional `NOTES.md`.
+- **Topic index** - the root repository README is rebuilt inside explicit marker comments, grouped by LeetCode topic tags and sorted by problem number. Hand-written content outside the markers is preserved.
+- **Persistent stats** - `stats.json` stores solved counts and per-problem metadata; concurrent updates are merged before upload.
+- **Language changes handled** - if you solve an existing problem in another language, the new solution is written and the superseded solution file is removed.
+- **Local-first authentication** - the token lives in browser local extension storage; there is no OAuth server, analytics, or remote code.
+- **Self-contained UI** - plain HTML, CSS and JavaScript bundled locally. No CDN styles, fonts, or third-party scripts are loaded at runtime.
+- **Chrome and Firefox packages** - one source tree builds separate Manifest V3 outputs for both browsers.
 
 ## How it works
 
@@ -165,7 +165,7 @@ MIT License. See [LICENSE](LICENSE).
 
 <div align="center">
 
-**Atul Kumar** — CS student at PIET Jaipur, Red Hat intern, Salesforce developer.
+**Atul Kumar** - CS student at PIET Jaipur, Red Hat intern, Salesforce developer.
 
 [GitHub](https://github.com/Atulkumar5772) · [LinkedIn](https://www.linkedin.com/in/atul-kumar-454b34380/)
 
