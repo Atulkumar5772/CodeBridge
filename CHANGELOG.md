@@ -2,6 +2,16 @@
 
 All notable changes to CodeBridge are documented here.
 
+## [1.1.1] - 2026-12-26
+
+### Fixed
+
+- Auto-sync now detects any LeetCode submit button (not only data-e2e-locator matches) and handles both mouse clicks and `Ctrl/Cmd + Enter`.
+- Auto-sync polls LeetCode's submission history (`questionSubmissionList`, with `submissionList` fallback) so accepted solutions are detected even when the page does not navigate to the submission URL.
+- Added a continuous URL submission watcher with a 90-second freshness check to sync accepted submissions opened directly in a tab.
+- Guarded content scripts and storage helpers against invalidated extension contexts after reloads or updates.
+- Moved the **Sync with CodeBridge** button and toast to the upper-left so they no longer overlap LeetCode's own controls.
+
 ## [1.1.0] - 2026-12-25
 
 ### Added

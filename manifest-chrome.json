@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "CodeBridge",
   "short_name": "CodeBridge",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Automatically sync accepted LeetCode solutions to GitHub.",
   "homepage_url": "https://github.com/Atulkumar5772/CodeBridge",
   "author": "Atul Kumar",

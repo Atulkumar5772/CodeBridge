@@ -38,4 +38,4 @@ jobs:
           test -f dist/chrome/scripts/content.js
           test -f dist/chrome/scripts/popup.js
           test -f dist/chrome/scripts/dashboard.js
-          node --input-type=module -e "import fs from 'node:fs'; for (const p of ['dist/chrome/manifest.json','dist/firefox/manifest.json']) { const m = JSON.parse(fs.readFileSync(p, 'utf8')); if (m.version !== '1.1.0') throw new Error(p + ' version mismatch'); }"
+          node --input-type=module -e "import fs from 'node:fs'; const expected = JSON.parse(fs.readFileSync('package.json','utf8')).version; for (const p of ['dist/chrome/manifest.json','dist/firefox/manifest.json']) { const m = JSON.parse(fs.readFileSync(p, 'utf8')); if (m.version !== expected) throw new Error(p + ' version mismatch: ' + m.version + ' vs ' + expected); }"
